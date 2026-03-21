@@ -1,0 +1,40 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local playerGui = player:WaitForChild("PlayerGui")
+local screenGui = Instance.new("ScreenGui", playerGui)
+screenGui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame", screenGui)
+frame.Size = UDim2.new(0, 200, 0, 100)
+frame.Position = UDim2.new(0, 20, 0, 20)
+frame.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+frame.BackgroundTransparency = 0.3
+
+local label = Instance.new("TextLabel", frame)
+label.Size = UDim2.new(1, -20, 0, 30)
+label.Position = UDim2.new(0, 10, 0, 10)
+label.Text = "ความเร็ววิ่ง: 30"
+label.TextColor3 = Color3.fromRGB(255, 255, 255)
+label.BackgroundTransparency = 1
+label.TextScaled = true
+
+local slider = Instance.new("TextButton", frame)
+slider.Size = UDim2.new(1, -20, 0, 40)
+slider.Position = UDim2.new(0, 10, 0, 50)
+slider.Text = "ปรับความเร็ว"
+slider.BackgroundColor3 = Color3.fromRGB(100, 100, 100)
+slider.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+local speed = 30
+humanoid.WalkSpeed = speed
+
+slider.MouseButton1Click:Connect(function()
+	speed = speed + 5
+	if speed > 100 then
+		speed = 0
+	end
+	humanoid.WalkSpeed = speed
+	label.Text = "ความเร็ววิ่ง: "..speed
+end)
